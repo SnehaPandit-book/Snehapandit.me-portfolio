@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sneha Pandit | Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+    :root{
+      --bg-main:#1c042f;
+      --bg-card:#983c84;
+      --accent:#cb36ad;
+      --accent-soft:#18185d;
+      --text-main:#eaeaf0;
+      --text-soft:#c7c9e2;
+    }
+    body{
+      background:var(--bg-main);
+      color:var(--text-main);
+      line-height:1.6;
+      scroll-behavior:smooth;
+    }
+    a{text-decoration:none;color:inherit;}
+    section{
+      padding:90px 10%;
+      opacity:0;
+      transform:translateY(40px);
+      transition:all 0.8s ease;
+    }
+    section.show{opacity:1;transform:translateY(0);}
+    h2{
+      font-size:2.3rem;
+      margin-bottom:25px;
+      color:var(--accent);
+    }
+    header{
+      position:fixed;
+      top:0;left:0;width:100%;
+      background:rgba(11,16,32,0.95);
+      padding:15px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+      backdrop-filter:blur(8px);
+    }
+    header h1{
+      color:var(--accent);
+      font-size:1.5rem;
+      animation:glow 3s infinite alternate;
+    }
+    nav a{margin-left:22px;font-weight:500;position:relative;color:var(--text-soft);}
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:0;bottom:-5px;
+      width:0;height:2px;
+      background:var(--accent);
+      transition:0.3s;
+    }
+    nav a:hover{color:var(--accent);}
+    nav a:hover::after{width:100%;}
+    @keyframes glow{
+      from{text-shadow:0 0 6px var(--accent-soft);} 
+      to{text-shadow:0 0 20px var(--accent);} 
+    }
+    #home{height:100vh;display:flex;align-items:center;}
+    .hero{max-width:780px;}
+    .hero h1{font-size:3.4rem;margin:10px 0;}
+    .hero span{color:var(--accent);}
+    .hero p{color:var(--text-soft);}
+    .btn{
+      display:inline-block;
+      margin-top:30px;
+      padding:12px 30px;
+      background:linear-gradient(135deg,var(--accent),#5f7cff);
+      color:#0b1020;
+      border-radius:30px;
+      font-weight:600;
+      transition:transform 0.3s,box-shadow 0.3s;
+    }
+    .btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 15px 35px rgba(124,156,255,0.45);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:22px;
+      margin-top:30px;
+    }
+    .card{
+      background:var(--bg-card);
+      padding:25px;
+      border-radius:18px;
+      transition:transform 0.4s,box-shadow 0.4s;
+      color:var(--text-soft);
+    }
+    .card:hover{
+      transform:translateY(-8px) scale(1.02);
+      box-shadow:0 20px 45px rgba(124,156,255,0.25);
+      color:var(--text-main);
+    }
+    .profile-img{
+      width:230px;
+      border-radius:25px;
+      animation:float 4s ease-in-out infinite;
+      box-shadow:0 18px 45px rgba(124,156,255,0.35);
+    }
+    @keyframes float{
+      0%{transform:translateY(0);} 
+      50%{transform:translateY(-12px);} 
+      100%{transform:translateY(0);} 
+    }
+    .timeline-item{
+      border-left:3px solid var(--accent);
+      padding-left:20px;
+      margin-bottom:20px;
+      color:var(--text-soft);
+    }
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#080c1a;
+      color:var(--text-soft);
+    }
+    /* Social Icons */
+    .social-icons{
+      display:flex;
+      justify-content:center;
+      gap:25px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+    .social-icons a{
+      color:var(--text-main);
+      font-size:1.5rem;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      transition:0.3s;
+    }
+    .social-icons a:hover{
+      color:var(--accent);
+      transform:scale(1.1);
+    }
+    /* PARTICLE CANVAS */
+    #particles{
+      position:fixed;
+      top:0;left:0;
+      width:100%;height:100%;
+      z-index:-1;
+    }
+    @media(max-width:768px){
+      .hero h1{font-size:2.5rem;}
+      header{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+  <h1>Sneha Pandit</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#vision">Research Vision</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <a href="#resume">Resume</a>
+  </nav>
+</header>
+
+<section id="home" class="show">
+  <div class="hero">
+    <h3>Hello, I'm</h3>
+    <h1>Sneha <span>Pandit</span></h1>
+    <h3>Electrical Engineering Undergraduate | IEEE Student Member</h3>
+    <p>
+      Blending <strong>EE </strong> with
+      <strong>Machine Learning & Deep Learning</strong> to build
+      intelligent hardware-centric systems. one circuit, one model, one late-night coffee at a time ☕🤖 Key interests: VLSI, AI/ML/DL
+    </p>
+    <a href="#contact" class="btn">Research & Internship Connect</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div style="display:flex;gap:35px;align-items:center;flex-wrap:wrap;">
+    <img src="your-photo.jpg" class="profile-img" alt="Sneha Pandit" />
+    <div>
+      <p>
+        I work at the <strong>intersection of hardware and software</strong>.
+        Coming from a core Electrical Engineering background, my primary
+        motivation is to apply <strong>AI, Machine Learning, and Deep Learning</strong>
+        to hardware-focused problems.
+      </p>
+      <p>
+        I enjoy <em>doing hardware to think using software</em> — whether it
+        involves semiconductor devices, VLSI systems, signal processing, or
+        intelligent optimization of electrical systems.
+      </p>
+      <p><strong> Location:</strong> Alipurduar (Queen of Dooars), North Bengal</p>
+    </div>
+  </div>
+</section>
+
+<section id="vision">
+  <h2>Research Vision</h2>
+  <p>
+    My long-term research goal is to develop <strong>intelligent hardware-aware
+    machine learning models</strong> that bridge the gap between traditional
+    electrical systems and modern AI. I aim to explore topics such as:
+  </p>
+  <div class="grid">
+    <div class="card">ML for Semiconductor Devices</div>
+    <div class="card">AI-assisted VLSI Design</div>
+    <div class="card">Hardware-aware Deep Learning</div>
+    <div class="card">Signal Processing with ML</div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills & Tools</h2>
+  <div class="grid">
+    <div class="card">Python, MATLAB</div>
+    <div class="card">NumPy, Pandas, Scikit-learn</div>
+    <div class="card">PyTorch (Learning)</div>
+    <div class="card">Machine Learning & Deep Learning</div>
+    <div class="card">Semiconductor Technology Workshop(CenSE Winter School,IISc Bangalore)</div>
+    <div class="card">VLSI Design workshop (NIT Rourkela)</div>
+  </div>
+</section>
+
+<section id="projects"><section id="projects">
+  <h2>Projects</h2>
+  <p>
+    I am currently preparing for research-oriented projects combining
+    AI/ML with Electrical and Semiconductor systems. This section will
+    showcase my upcoming work. <strong>Projects coming soon!</strong>
+  </p>
+  <div class="project-item">
+    <h3>Portfolio Website</h3>
+    <p>This is my personal portfolio website where I showcase my achievements, contributions, and projects.</p>
+    <a href="https://<SnehaPandit-book>.github.io/portfolio/" target="_blank">View Live</a>
+  </div>
+</section>
+
+  <h2>Projects</h2>
+  <div class="project-item">
+    <h3> 1. Portfolio Website</h3>
+    <p>This is my personal portfolio website where I showcase my achievements, contributions, and projects.</p>
+    <a href="https://<SnehaPandit-book>.github.io/portfolio/" target="_blank">View Live</a>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="social-icons">
+    <a href="https://www.linkedin.com/in/sneha-pandit-53063633b" target="_blank">
+      <i class="fab fa-linkedin"></i> LinkedIn
+    </a>
+    <a href="https://github.com/SnehaPandit-book" target="_blank">
+      <i class="fab fa-github"></i> GitHub
+    </a>
+    <a href="mailto:snehkris4@gmail.com">
+      <i class="fas fa-envelope"></i> Email
+    </a>
+  </div>
+</section>
+
+<section id="resume">
+  <h2>Resume</h2>
+  <a href="Sneha_Pandit_Resume.pdf" class="btn" download>Download My Resume</a>
+</section>
+
+<footer>
+  <p>© 2025 Sneha Pandit |</p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const reveal = () => {
+    sections.forEach(sec => {
+      const top = sec.getBoundingClientRect().top;
+      if(top < window.innerHeight - 100){sec.classList.add('show');}
+    });
+  };
+  window.addEventListener('scroll', reveal);
+  reveal();
+
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+
+  let particlesArray = [];
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  class Particle{
+    constructor(){
+      this.x = Math.random() * canvas.width;
+      this.y = Math.random() * canvas.height;
+      this.size = Math.random() * 2 + 0.5;
+      this.speedX = Math.random() * 0.4 - 0.2;
+      this.speedY = Math.random() * 0.4 - 0.2;
+    }
+    update(){
+      this.x += this.speedX;
+      this.y += this.speedY;
+      if(this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+      if(this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+    }
+    draw(){
+      ctx.fillStyle = 'rgba(124,156,255,0.6)';
+      ctx.beginPath();
+      ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  function initParticles(){
+    particlesArray = [];
+    for(let i=0;i<120;i++){
+      particlesArray.push(new Particle());
+    }
+  }
+
+  function animateParticles(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particlesArray.forEach(p=>{
+      p.update();
+      p.draw();
+    });
+    requestAnimationFrame(animateParticles);
+  }
+
+  initParticles();
+  animateParticles();
+</script>
+
+</body>
+</html>

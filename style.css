@@ -1,0 +1,60 @@
+#projects {
+  padding: 50px 20px;
+  background-color: #eef2f3;
+}
+
+#projects h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+.project-item {
+  background-color: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-left: 4px solid #2196F3;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.project-item h3 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.project-item p {
+  color: #666;
+}
+
+.project-item a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #2196F3;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.project-item a:hover {
+  text-decoration: underline;
+}
+.social-icons{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+
+.social-icons a{
+  color:var(--text-main);
+  font-size:1.5rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:0.3s;
+}
+
+.social-icons a:hover{
+  color:var(--accent);
+  transform:scale(1.1);
+}
